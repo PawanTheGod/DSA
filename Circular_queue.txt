@@ -1,0 +1,120 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define SIZE 5  // You can change the size of queue
+
+char queue[SIZE];
+int front = -1, rear = -1;
+
+// Function to check if the queue is full
+int isFull() {
+    if ((front == 0 && rear == SIZE - 1) || (front == rear + 1))
+        return 1;
+    return 0;
+}
+
+// Function to check if the queue is empty
+int isEmpty() {
+    if (front == -1)
+        return 1;
+    return 0;
+}
+
+// Function to insert an element
+void insert() {
+    char ch;
+    if (isFull()) {
+        printf("Queue Overflow! Cannot insert element.\n");
+        return;
+    }
+
+    printf("Enter a character to insert: ");
+    scanf(" %c", &ch);
+
+    if (front == -1) { // first element
+        front = 0;
+        rear = 0;
+    } else if (rear == SIZE - 1 && front != 0)
+        rear = 0;
+    else
+        rear++;
+
+    queue[rear] = ch;
+    printf("'%c' inserted into the queue.\n", ch);
+}
+
+// Function to delete an element
+void delete() {
+    char ch;
+    if (isEmpty()) {
+        printf("Queue Underflow! No element to delete.\n");
+        return;
+    }
+
+    ch = queue[front];
+
+    if (front == rear) {
+        // Queue becomes empty
+        front = -1;
+        rear = -1;
+    } else if (front == SIZE - 1)
+        front = 0;
+    else
+        front++;
+
+    printf("Deleted element: '%c'\n", ch);
+}
+
+// Function to display the queue
+void display() {
+    int i;
+    if (isEmpty()) {
+        printf("Queue is empty.\n");
+        return;
+    }
+
+    printf("Circular Queue elements: ");
+    if (rear >= front) {
+        for (i = front; i <= rear; i++)
+            printf("%c ", queue[i]);
+    } else {
+        for (i = front; i < SIZE; i++)
+            printf("%c ", queue[i]);
+        for (i = 0; i <= rear; i++)
+            printf("%c ", queue[i]);
+    }
+    printf("\nFront = %d, Rear = %d\n", front, rear);
+}
+
+// Main function
+int main() {
+    int choice;
+
+    do {
+        printf("\n=== Circular Queue Operations ===\n");
+        printf("1. Insert an Element\n");
+        printf("2. Delete an Element\n");
+        printf("3. Display Queue\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                insert();
+                break;
+            case 2:
+                delete();
+                break;
+            case 3:
+                display();
+                break;
+            case 4:
+                printf("Exiting program...\n");
+                break;
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}

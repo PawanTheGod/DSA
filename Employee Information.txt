@@ -1,0 +1,62 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct Emp {
+    int id;
+    char name[30], dept[30], addr[50];
+};
+
+void add() {
+    ofstream f("emp.dat", ios::app | ios::binary);
+    Emp e;
+    cout << "Enter ID, Name, Dept, Address: ";
+    cin >> e.id >> e.name >> e.dept >> e.addr;
+    f.write((char*)&e, sizeof(e));
+    f.close();
+}
+
+void display() {
+    ifstream f("emp.dat", ios::binary);
+    Emp e;
+    while (f.read((char*)&e, sizeof(e)))
+        cout << e.id << " " << e.name << " " << e.dept << " " << e.addr << endl;
+    f.close();
+}
+
+void search() {
+    ifstream f("emp.dat", ios::binary);
+    Emp e; int id, flag = 0;
+    cout << "Enter ID to search: "; cin >> id;
+    while (f.read((char*)&e, sizeof(e)))
+        if (e.id == id) { 
+            cout << e.id << " " << e.name << " " << e.dept << " " << e.addr << endl; 
+            flag = 1; break;
+        }
+    if (!flag) cout << "Record not found!\n";
+    f.close();
+}
+
+void del() {
+    ifstream f("emp.dat", ios::binary);
+    ofstream t("temp.dat", ios::binary);
+    Emp e; int id;
+    cout << "Enter ID to delete: "; cin >> id;
+    while (f.read((char*)&e, sizeof(e)))
+        if (e.id != id) t.write((char*)&e, sizeof(e));
+    f.close(); t.close();
+    remove("emp.dat"); rename("temp.dat", "emp.dat");
+    cout << "Record deleted if it existed.\n";
+}
+
+int main() {
+    int ch;
+    do {
+        cout << "\n1.Add 2.Display 3.Search 4.Delete 5.Exit\nEnter choice: ";
+        cin >> ch;
+        if (ch==1) add();
+        else if (ch==2) display();
+        else if (ch==3) search();
+        else if (ch==4) del();
+    } while (ch!=5);
+}

@@ -1,0 +1,123 @@
+#include <iostream>
+#include <string.h>
+using namespace std;
+
+#define MAX 5  // maximum size of stack
+
+int stack[MAX];
+int top = -1;
+
+// a) Push an element
+void push(int val) {
+    if (top == MAX - 1)
+        cout << "Stack Overflow! Cannot push " << val << endl;
+    else {
+        top++;
+        stack[top] = val;
+        cout << val << " pushed into stack.\n";
+    }
+}
+
+// b) Pop an element
+void pop() {
+    if (top == -1)
+        cout << "Stack Underflow! Stack is empty.\n";
+    else {
+        cout << stack[top] << " popped from stack.\n";
+        top--;
+    }
+}
+
+// e) Display stack
+void display() {
+    if (top == -1)
+        cout << "Stack is empty.\n";
+    else {
+        cout << "Stack elements (top to bottom): ";
+        for (int i = top; i >= 0; i--)
+            cout << stack[i] << " ";
+        cout << endl;
+    }
+}
+
+// c) Check Palindrome using Stack
+void checkPalindrome() {
+    char str[50];
+    cout << "Enter a string: ";
+    cin >> str;
+
+    int len = strlen(str);
+    char tempStack[50];
+    int top2 = -1;
+
+    // Push all characters
+    for (int i = 0; i < len; i++)
+        tempStack[++top2] = str[i];
+
+    // Pop and compare
+    bool isPal = true;
+    for (int i = 0; i < len; i++) {
+        if (str[i] != tempStack[top2--]) {
+            isPal = false;
+            break;
+        }
+    }
+
+    if (isPal)
+        cout << "The string is a Palindrome.\n";
+    else
+        cout << "The string is NOT a Palindrome.\n";
+}
+
+int main() {
+    int choice, val;
+
+    while (true) {
+        cout << "\n--- Stack Operations Menu ---\n";
+        cout << "1. Push Element\n";
+        cout << "2. Pop Element\n";
+        cout << "3. Check Palindrome\n";
+        cout << "4. Demonstrate Overflow & Underflow\n";
+        cout << "5. Display Stack\n";
+        cout << "6. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter value to push: ";
+                cin >> val;
+                push(val);
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                checkPalindrome();
+                break;
+
+            case 4:
+                cout << "\n--- Demonstrating Overflow ---\n";
+                for (int i = 0; i < MAX + 1; i++)
+                    push(i + 1);
+
+                cout << "\n--- Demonstrating Underflow ---\n";
+                for (int i = 0; i < MAX + 1; i++)
+                    pop();
+                break;
+
+            case 5:
+                display();
+                break;
+
+            case 6:
+                cout << "Exiting program.\n";
+                return 0;
+
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+    }
+}

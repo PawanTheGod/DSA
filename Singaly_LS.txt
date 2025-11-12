@@ -1,0 +1,161 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+Node* head = NULL; // start of the list
+
+// a) Create List
+void createList(int n) {
+    Node *newNode, *temp;
+    int value;
+
+    for (int i = 0; i < n; i++) {
+        cout << "Enter value " << i + 1 << ": ";
+        cin >> value;
+
+        newNode = new Node();
+        newNode->data = value;
+        newNode->next = NULL;
+
+        if (head == NULL)
+            head = newNode;
+        else {
+            temp = head;
+            while (temp->next != NULL)
+                temp = temp->next;
+            temp->next = newNode;
+        }
+    }
+    cout << "List created successfully.\n";
+}
+
+// b) Display List
+void displayList() {
+    Node* temp = head;
+    if (head == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+    cout << "Linked List: ";
+    while (temp != NULL) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+    cout << endl;
+}
+
+// c) Insert at end
+void insertElement(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+        head = newNode;
+    else {
+        Node* temp = head;
+        while (temp->next != NULL)
+            temp = temp->next;
+        temp->next = newNode;
+    }
+    cout << "Element inserted.\n";
+}
+
+// d) Search element
+void searchElement(int key) {
+    Node* temp = head;
+    int pos = 1;
+    while (temp != NULL) {
+        if (temp->data == key) {
+            cout << "Element found at position " << pos << endl;
+            return;
+        }
+        temp = temp->next;
+        pos++;
+    }
+    cout << "Element not found.\n";
+}
+
+// e) Delete element
+void deleteElement(int key) {
+    Node *temp = head, *prev = NULL;
+
+    if (head == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+
+    // if first node is to be deleted
+    if (temp != NULL && temp->data == key) {
+        head = temp->next;
+        delete temp;
+        cout << "Element deleted.\n";
+        return;
+    }
+
+    // find the node
+    while (temp != NULL && temp->data != key) {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        cout << "Element not found.\n";
+        return;
+    }
+
+    prev->next = temp->next;
+    delete temp;
+    cout << "Element deleted.\n";
+}
+
+int main() {
+    int choice, n, val;
+
+    while (true) {
+        cout << "\n--- Singly Linked List Menu ---\n";
+        cout << "1. Create List\n";
+        cout << "2. Display List\n";
+        cout << "3. Insert Element\n";
+        cout << "4. Search Element\n";
+        cout << "5. Delete Element\n";
+        cout << "6. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter number of nodes: ";
+                cin >> n;
+                createList(n);
+                break;
+            case 2:
+                displayList();
+                break;
+            case 3:
+                cout << "Enter value to insert: ";
+                cin >> val;
+                insertElement(val);
+                break;
+            case 4:
+                cout << "Enter value to search: ";
+                cin >> val;
+                searchElement(val);
+                break;
+            case 5:
+                cout << "Enter value to delete: ";
+                cin >> val;
+                deleteElement(val);
+                break;
+            case 6:
+                cout << "Exiting program.\n";
+                return 0;
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+    }
+}

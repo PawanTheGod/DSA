@@ -1,0 +1,96 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct Student {
+    int roll;
+    char name[50];
+    float marks;
+    int flag; // 1 = active, 0 = deleted
+};
+
+void add() {
+    fstream f("student.dat", ios::in | ios::out | ios::binary);
+    if (!f) f.open("student.dat", ios::out | ios::binary), f.close(), f.open("student.dat", ios::in | ios::out | ios::binary);
+
+    Student s;
+    cout << "Roll No: "; cin >> s.roll;
+    cin.ignore();
+    cout << "Name: "; cin.getline(s.name, 50);
+    cout << "Marks: "; cin >> s.marks;
+    s.flag = 1;
+
+    f.seekp((s.roll - 1) * sizeof(s));
+    f.write((char*)&s, sizeof(s));
+    cout << "Added!\n";
+    f.close();
+}
+
+void search() {
+    ifstream f("student.dat", ios::binary);
+    if (!f) return;
+    int r; cout << "Enter Roll: "; cin >> r;
+    Student s;
+    f.seekg((r - 1) * sizeof(s));
+    f.read((char*)&s, sizeof(s));
+    if (f && s.flag) cout << "Found: " << s.name << " " << s.marks << endl;
+    else cout << "Not Found!\n";
+    f.close();
+}
+
+void update() {
+    fstream f("student.dat", ios::in | ios::out | ios::binary);
+    if (!f) return;
+    int r; cout << "Enter Roll: "; cin >> r;
+    Student s;
+    f.seekg((r - 1) * sizeof(s));
+    f.read((char*)&s, sizeof(s));
+    if (f && s.flag) {
+        cin.ignore();
+        cout << "New Name: "; cin.getline(s.name, 50);
+        cout << "New Marks: "; cin >> s.marks;
+        f.seekp((r - 1) * sizeof(s));
+        f.write((char*)&s, sizeof(s));
+        cout << "Updated!\n";
+    } else cout << "Not Found!\n";
+    f.close();
+}
+
+void del() {
+    fstream f("student.dat", ios::in | ios::out | ios::binary);
+    if (!f) return;
+    int r; cout << "Enter Roll: "; cin >> r;
+    Student s;
+    f.seekg((r - 1) * sizeof(s));
+    f.read((char*)&s, sizeof(s));
+    if (f && s.flag) {
+        s.flag = 0;
+        f.seekp((r - 1) * sizeof(s));
+        f.write((char*)&s, sizeof(s));
+        cout << "Deleted!\n";
+    } else cout << "Not Found!\n";
+    f.close();
+}
+
+void show() {
+    ifstream f("student.dat", ios::binary);
+    Student s; cout << "\nRecords:\n";
+    while (f.read((char*)&s, sizeof(s)))
+        if (s.flag) cout << s.roll << " " << s.name << " " << s.marks << endl;
+    f.close();
+}
+
+int main() {
+    int ch;
+    do {
+        cout << "\n1.Add 2.Search 3.Update 4.Delete 5.Show 6.Exit\nChoice: ";
+        cin >> ch;
+        switch (ch) {
+            case 1: add(); break;
+            case 2: search(); break;
+            case 3: update(); break;
+            case 4: del(); break;
+            case 5: show(); break;
+        }
+    } while (ch != 6);
+}

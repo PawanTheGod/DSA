@@ -1,0 +1,122 @@
+#include <iostream>
+using namespace std;
+
+#define MAX 100
+
+// Function to display top five scores
+void displayTopFive(float arr[], int n) {
+    cout << "\nTop Five Scores: ";
+    int count = (n < 5) ? n : 5; // If less than 5 students
+    for (int i = n - 1; i >= n - count; i--) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+// ----------- Bubble Sort -------------
+void bubbleSort(float arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                float temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+    cout << "\nArray sorted using Bubble Sort: ";
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+    cout << endl;
+
+    displayTopFive(arr, n);
+}
+
+// ----------- Merge Sort Helper Functions -------------
+void merge(float arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    float L[n1], R[n2];
+
+    for (int i = 0; i < n1; i++)
+        L[i] = arr[left + i];
+    for (int j = 0; j < n2; j++)
+        R[j] = arr[mid + 1 + j];
+
+    int i = 0, j = 0, k = left;
+
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j])
+            arr[k++] = L[i++];
+        else
+            arr[k++] = R[j++];
+    }
+
+    while (i < n1)
+        arr[k++] = L[i++];
+    while (j < n2)
+        arr[k++] = R[j++];
+}
+
+void mergeSort(float arr[], int left, int right) {
+    if (left < right) {
+        int mid = (left + right) / 2;
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
+    }
+}
+
+// ----------- Main Function -------------
+int main() {
+    float arr[MAX];
+    int n, choice;
+
+    cout << "Enter number of students: ";
+    cin >> n;
+
+    cout << "Enter percentage of " << n << " students:\n";
+    for (int i = 0; i < n; i++) {
+        cout << "Student " << i + 1 << ": ";
+        cin >> arr[i];
+    }
+
+    do {
+        cout << "\n=== Sorting Menu ===\n";
+        cout << "1. Bubble Sort\n";
+        cout << "2. Merge Sort\n";
+        cout << "3. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                float tempArr[MAX];
+                for (int i = 0; i < n; i++)
+                    tempArr[i] = arr[i];
+                bubbleSort(tempArr, n);
+                break;
+            }
+            case 2: {
+                float tempArr[MAX];
+                for (int i = 0; i < n; i++)
+                    tempArr[i] = arr[i];
+                mergeSort(tempArr, 0, n - 1);
+                cout << "\nArray sorted using Merge Sort: ";
+                for (int i = 0; i < n; i++)
+                    cout << tempArr[i] << " ";
+                cout << endl;
+                displayTopFive(tempArr, n);
+                break;
+            }
+            case 3:
+                cout << "Exiting program...\n";
+                break;
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+    } while (choice != 3);
+
+    return 0;
+}

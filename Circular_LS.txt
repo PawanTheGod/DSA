@@ -1,0 +1,161 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+// Function to create circular linked list
+void createList(int n) {
+    struct Node *newNode, *temp;
+    int data, i;
+
+    if (n <= 0) {
+        printf("List size must be greater than 0.\n");
+        return;
+    }
+
+    head = (struct Node *)malloc(sizeof(struct Node));
+    if (head == NULL) {
+        printf("Memory allocation failed\n");
+        return;
+    }
+
+    printf("Enter data for node 1: ");
+    scanf("%d", &data);
+    head->data = data;
+    head->next = head;
+    temp = head;
+
+    for (i = 2; i <= n; i++) {
+        newNode = (struct Node *)malloc(sizeof(struct Node));
+        printf("Enter data for node %d: ", i);
+        scanf("%d", &data);
+        newNode->data = data;
+        newNode->next = head; // point back to head
+
+        temp->next = newNode; // previous node points to new node
+        temp = newNode;
+    }
+
+    printf("Circular linked list created successfully.\n");
+}
+
+// Function to display the list
+void displayList() {
+    struct Node *temp;
+
+    if (head == NULL) {
+        printf("List is empty.\n");
+        return;
+    }
+
+    temp = head;
+    printf("Circular Linked List: ");
+    do {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    } while (temp != head);
+    printf("(back to head)\n");
+}
+
+// Function to insert a node at the end
+void insertNode() {
+    struct Node *newNode, *temp;
+    int data;
+
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    if (newNode == NULL) {
+        printf("Memory allocation failed\n");
+        return;
+    }
+
+    printf("Enter data to insert: ");
+    scanf("%d", &data);
+    newNode->data = data;
+
+    if (head == NULL) {
+        head = newNode;
+        newNode->next = head;
+    } else {
+        temp = head;
+        while (temp->next != head)
+            temp = temp->next;
+
+        temp->next = newNode;
+        newNode->next = head;
+    }
+
+    printf("Node inserted successfully.\n");
+}
+
+// Function to search for an element
+void searchNode() {
+    int key, found = 0;
+    struct Node *temp;
+
+    if (head == NULL) {
+        printf("List is empty.\n");
+        return;
+    }
+
+    printf("Enter value to search: ");
+    scanf("%d", &key);
+
+    temp = head;
+    do {
+        if (temp->data == key) {
+            found = 1;
+            break;
+        }
+        temp = temp->next;
+    } while (temp != head);
+
+    if (found)
+        printf("Element %d found in the list.\n", key);
+    else
+        printf("Element %d not found in the list.\n", key);
+}
+
+// Main menu
+int main() {
+    int choice, n;
+
+    do {
+        printf("\n=== Circular Linked List Operations ===\n");
+        printf("1. Create List\n");
+        printf("2. Display List\n");
+        printf("3. Insert Node\n");
+        printf("4. Search Node\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter number of nodes: ");
+                scanf("%d", &n);
+                createList(n);
+                break;
+            case 2:
+                displayList();
+                break;
+            case 3:
+                insertNode();
+                break;
+            case 4:
+                searchNode();
+                break;
+            case 5:
+                printf("Exiting...\n");
+                break;
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    } while (choice != 5);
+
+    return 0;
+}
